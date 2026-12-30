@@ -1,0 +1,315 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bill Reminders</title>
+    <link rel="stylesheet" href="../Static/css/layout.css">
+    <link rel="stylesheet" href=".. /Static/css/reminders.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+    <aside class="sidebar" id="sidebar">
+        <div class="logo">
+            <i class="fa-solid fa-wallet"></i>
+            <h2>Personal<span>Finance</span></h2>
+        </div>
+        <p class="menu-heading">MAIN MENU</p>
+        <nav class="navigation">
+            <a href="dashboard.html">
+                <i class="fa-solid fa-table-columns"></i>
+                Dashboard
+            </a>
+            <a href="transaction.html">
+                <i class="fa-solid fa-money-bill-transfer"></i>
+                Transactions
+            </a>
+            <a href="history.html">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                Transaction History
+            </a>
+            <a href="budget.html">
+                <i class="fa-solid fa-wallet"></i>
+                Budget Management
+            </a>
+            <a href="savings.html">
+                <i class="fa-solid fa-bullseye"></i>
+                Savings Goals
+            </a>
+            <a href="analysis.html">
+                <i class="fa-solid fa-chart-pie"></i>
+                Spending Analysis
+            </a>
+            <p class="menu-heading">TOOLS</p>
+            <a href="activity.html">
+                <i class="fa-solid fa-list-check"></i>
+                Recent Activity
+            </a>
+            <a href="reminders.html" class="active">
+                <i class="fa-solid fa-bell"></i>
+                Bill Reminders
+            </a>
+            <a href="graph.html">
+                <i class="fa-solid fa-diagram-project"></i>
+                Graph Analysis
+            </a>
+            <a href="algorithms.html">
+                <i class="fa-solid fa-code"></i>
+                Algorithms
+            </a>
+        </nav>
+        <div class="sidebar-bottom">
+            <a href="/logout" class="logout">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </a>
+        </div>
+    </aside>
+    <main class="main-content">
+        <header class="header">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div>
+                    <h1>Bill Reminders</h1>
+                    <p id="currentDate"></p>
+                </div>
+            </div>
+            <div class="header-right">
+                <a href="reminders.html" class="notification" aria-label="Bill reminders">
+                    <i class="fa-regular fa-bell"></i>
+                </a>
+                <div class="profile">
+                    <div class="avatar">{{initial}}</div>
+                    <div class="profile-info">
+                        <h4>{{name}}</h4>
+                        <p>Personal Account</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <section class="reminder-banner">
+            <div>
+                <h2>Never miss a payment.</h2>
+                <p>Organize your upcoming bills, track payment deadlines and manage your financial responsibilities.</p>
+                <span class="banner-label">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    Smart Payment Management
+                </span>
+            </div>
+            <i class="fa-solid fa-bell banner-icon"></i>
+        </section>
+        <section class="summary-cards">
+            <div class="summary-card">
+                <div class="card-top">
+                    <p>Pending Bills</p>
+                    <div class="card-icon orange-icon">
+                        <i class="fa-regular fa-clock"></i>
+                    </div>
+                </div>
+                <h2 id="pendingCount">0</h2>
+                <span>Bills awaiting payment</span>
+            </div>
+            <div class="summary-card">
+                <div class="card-top">
+                    <p>Pending Amount</p>
+                    <div class="card-icon red-icon">
+                        <i class="fa-solid fa-wallet"></i>
+                    </div>
+                </div>
+                <h2 id="pendingAmount" class="negative"></h2>
+                <span>Total outstanding amount</span>
+            </div>
+            <div class="summary-card">
+                <div class="card-top">
+                    <p>Paid Bills</p>
+                    <div class="card-icon green-icon">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                </div>
+                <h2 id="paidCount">0</h2>
+                <span>Completed payments</span>
+            </div>
+            <div class="summary-card">
+                <div class="card-top">
+                    <p>Amount Paid</p>
+                    <div class="card-icon blue-icon">
+                        <i class="fa-solid fa-money-bill-wave"></i>
+                    </div>
+                </div>
+                <h2 id="paidAmount" class="positive"></h2>
+                <span>Total recorded payments</span>
+            </div>
+        </section>
+        <section class="reminder-card">
+            <div class="section-heading">
+                <div>
+                    <h3>Add New Reminder</h3>
+                    <p>Enter your bill details to create a payment reminder.</p>
+                </div>
+                <i class="fa-solid fa-calendar-plus heading-icon"></i>
+            </div>
+            <form id="reminderForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="billName">Bill Name</label>
+                        <input type="text" id="billName" placeholder="e.g. Electricity Bill" maxlength="80" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="billAmount">Amount (PKR)</label>
+                        <input type="number" id="billAmount" placeholder="Enter amount" min="0.01" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="billCategory">Category</label>
+                        <select id="billCategory" required>
+                            <option value="">Select category</option>
+                            <option value="Electricity">Electricity</option>
+                            <option value="Gas">Gas</option>
+                            <option value="Water">Water</option>
+                            <option value="Internet">Internet</option>
+                            <option value="Mobile">Mobile</option>
+                            <option value="Rent">Rent</option>
+                            <option value="Education">Education</option>
+                            <option value="Subscription">Subscription</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="dueDate">Due Date</label>
+                        <input type="date" id="dueDate" required>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="billDescription">Description (Optional)</label>
+                        <textarea id="billDescription" rows="3" maxlength="250" placeholder="Enter additional details about the bill"></textarea>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="reset" class="secondary-btn">
+                        <i class="fa-solid fa-eraser"></i>
+                        Clear Form
+                    </button>
+                    <button type="submit" class="primary-btn">
+                        <i class="fa-solid fa-plus"></i>
+                        Add Reminder
+                    </button>
+                </div>
+            </form>
+            <p id="formMessage" class="message" role="status"></p>
+        </section>
+        <section class="next-bill-card">
+            <div class="next-bill-icon">
+                <i class="fa-solid fa-file-invoice-dollar"></i>
+            </div>
+            <div class="next-bill-details">
+                <p>Next Bill in Queue</p>
+                <h3 id="nextBillName">No pending bills</h3>
+                <span id="nextBillDetails"></span>
+            </div>
+            <button class="primary-btn" id="payNextBtn">
+                <i class="fa-solid fa-check"></i>
+                Mark as Paid
+            </button>
+        </section>
+        <section class="reminder-card">
+            <div class="section-heading">
+                <div>
+                    <h3>Pending Bills</h3>
+                    <p>View your unpaid bills and payment deadlines.</p>
+                </div>
+            </div>
+            <div class="filter-controls">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="search" id="searchBill" placeholder="Search bills...">
+                </div>
+                <select id="statusFilter">
+                    <option value="All">All Statuses</option>
+                    <option value="Upcoming">Upcoming</option>
+                    <option value="Due Soon">Due Soon</option>
+                    <option value="Due Today">Due Today</option>
+                    <option value="Overdue">Overdue</option>
+                </select>
+            </div>
+            <div class="table-wrapper">
+                <table class="bill-table">
+                    <thead>
+                        <tr>
+                            <th>Bill ID</th>
+                            <th>Bill Name</th>
+                            <th>Category</th>
+                            <th>Amount</th>
+                            <th>Due Date</th>
+                            <th>Status</th>
+                            <th>Queue Position</th>
+                        </tr>
+                    </thead>
+                    <tbody id="pendingBody"></tbody>
+                </table>
+            </div>
+        </section>
+        <section class="reminder-card">
+            <div class="section-heading">
+                <div>
+                    <h3>Payment Queue Visualization</h3>
+                    <p>First In, First Out (FIFO)</p>
+                </div>
+                <i class="fa-solid fa-layer-group heading-icon"></i>
+            </div>
+            <div class="queue-labels">
+                <span>
+                    <i class="fa-solid fa-arrow-left"></i>
+                    FRONT (Dequeue)
+                </span>
+                <span>
+                    REAR (Enqueue)
+                    <i class="fa-solid fa-arrow-left"></i>
+                </span>
+            </div>
+            <div class="queue-container" id="queueContainer"></div>
+            <div class="queue-information">
+                <span>Queue Size: <strong id="queueSize">0</strong></span>
+                <span>Data Structure: <strong>Queue</strong></span>
+            </div>
+        </section>
+        <section class="reminder-card">
+            <div class="section-heading">
+                <div>
+                    <h3>Payment History</h3>
+                    <p>Review your completed bill payments.</p>
+                </div>
+                <i class="fa-solid fa-clock-rotate-left heading-icon"></i>
+            </div>
+            <div class="table-wrapper">
+                <table class="bill-table">
+                    <thead>
+                        <tr>
+                            <th>Bill ID</th>
+                            <th>Bill Name</th>
+                            <th>Category</th>
+                            <th>Amount</th>
+                            <th>Payment Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="paidBody"></tbody>
+                </table>
+            </div>
+        </section>
+        <section class="information-card">
+            <i class="fa-solid fa-circle-info"></i>
+            <div>
+                <h3>How the Payment Queue Works</h3>
+                <p>New bill reminders are inserted at the rear of the queue. When the next bill is marked as paid, it is removed from the front and transferred to the payment history. Bills are processed in insertion order using the FIFO principle.</p>
+            </div>
+        </section>
+        <div class="reset-container">
+            
+        </div>
+        <footer class="footer">
+            <p>&copy; {{year}} Personal Finance Analyzer</p>
+        </footer>
+    </main>
+</body>
+</html>

@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recent Activity</title>
+    <link rel="stylesheet" href="../Static/css/layout.css">
+    <link rel="stylesheet" href="../Static/css/activity.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+    <aside class="sidebar" id="sidebar">
+        <div class="logo">
+            <i class="fa-solid fa-wallet"></i>
+            <h2>Personal<span>Finance</span></h2>
+        </div>
+        <p class="menu-heading">MAIN MENU</p>
+        <nav class="navigation">
+            <a href="dashboard.html">
+                <i class="fa-solid fa-table-columns"></i>
+                Dashboard
+            </a>
+            <a href="transaction.html">
+                <i class="fa-solid fa-money-bill-transfer"></i>
+                Transactions
+            </a>
+            <a href="history.html">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                Transaction History
+            </a>
+            <a href="budget.html">
+                <i class="fa-solid fa-wallet"></i>
+                Budget Management
+            </a>
+            <a href="savings.html">
+                <i class="fa-solid fa-bullseye"></i>
+                Savings Goals
+            </a>
+            <a href="analysis.html">
+                <i class="fa-solid fa-chart-pie"></i>
+                Spending Analysis
+            </a>
+            <p class="menu-heading">TOOLS</p>
+            <a href="activity.html" class="active">
+                <i class="fa-solid fa-list-check"></i>
+                Recent Activity
+            </a>
+            <a href="reminders.html">
+                <i class="fa-solid fa-bell"></i>
+                Bill Reminders
+            </a>
+            <a href="graph.html">
+                <i class="fa-solid fa-diagram-project"></i>
+                Graph Analysis
+            </a>
+            <a href="algorithms.html">
+                <i class="fa-solid fa-code"></i>
+                Algorithms
+            </a>
+        </nav>
+        <div class="sidebar-bottom">
+            <a href="/logout" class="logout">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </a>
+        </div>
+    </aside>
+    <main class="main-content">
+        <header class="header">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div>
+                    <h1>Recent Activity</h1>
+                    <p id="currentDate"></p>
+                </div>
+            </div>
+            <div class="header-right">
+                <a href="reminders.html" class="notification">
+                    <i class="fa-regular fa-bell"></i>
+                </a>
+                <div class="profile">
+                    <div class="avatar">{{initial}}</div>
+                    <div class="profile-info">
+                        <h4>{{name}}</h4>
+                        <p>Personal Account</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <section class="activity-banner">
+            <div>
+                <h2>Stay in control of your actions.</h2>
+                <p>Track your recent financial activities and reverse accidental transaction changes.</p>
+                <span class="banner-label">
+                    <i class="fa-solid fa-layer-group"></i>
+                    Smart Activity Management
+                </span>
+            </div>
+            <i class="fa-solid fa-clock-rotate-left banner-icon"></i>
+        </section>
+        <section class="summary-cards">
+            <div class="summary-card">
+                <div class="card-top">
+                    <p>Total Activities</p>
+                    <div class="card-icon blue-icon">
+                        <i class="fa-solid fa-list-check"></i>
+                    </div>
+                </div>
+                <h2 id="totalActivities">0</h2>
+                <span>All recorded operations</span>
+            </div>
+            <div class="summary-card">
+                <div class="card-top">
+                    <p>Transactions Added</p>
+                    <div class="card-icon green-icon">
+                        <i class="fa-solid fa-circle-plus"></i>
+                    </div>
+                </div>
+                <h2 id="addedTransactions">0</h2>
+                <span>Active addition operations</span>
+            </div>
+            <div class="summary-card">
+                <div class="card-top">
+                    <p>Undo Available</p>
+                    <div class="card-icon orange-icon">
+                        <i class="fa-solid fa-rotate-left"></i>
+                    </div>
+                </div>
+                <h2 id="undoAvailable">0</h2>
+                <span>Operations in undo stack</span>
+            </div>
+            <div class="summary-card">
+                <div class="card-top">
+                    <p>Undone Operations</p>
+                    <div class="card-icon purple-icon">
+                        <i class="fa-solid fa-rotate-right"></i>
+                    </div>
+                </div>
+                <h2 id="undoneOperations">0</h2>
+                <span>Operations in redo stack</span>
+            </div>
+        </section>
+        <section class="quick-actions">
+            <div class="section-heading">
+                <div>
+                    <h3>Quick Actions</h3>
+                    <p>Undo or redo your latest transaction operation.</p>
+                </div>
+            </div>
+            <div class="action-buttons">
+                <button class="undo-btn" id="undoBtn">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    Undo Last Operation
+                </button>
+                <button class="redo-btn" id="redoBtn">
+                    <i class="fa-solid fa-rotate-right"></i>
+                    Redo Operation
+                </button>
+                
+            </div>
+            <p id="actionMessage" class="action-message" role="status"></p>
+        </section>
+        <section class="activity-card">
+            <div class="section-heading">
+                <div>
+                    <h3>Activity History</h3>
+                    <p>Review your previous transaction operations.</p>
+                </div>
+            </div>
+            <div class="filter-controls">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="search" id="searchActivity" placeholder="Search activities...">
+                </div>
+                <select id="activityFilter">
+                    <option value="all">All Activities</option>
+                    <option value="Added">Added Transactions</option>
+                    <option value="Updated">Updated Transactions</option>
+                    <option value="Deleted">Deleted Transactions</option>
+                    <option value="Undone">Undone Operations</option>
+                </select>
+            </div>
+            <div class="activity-list" id="activityList"></div>
+            <div class="empty-state" id="emptyActivity" hidden>
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                <h3>No Activities Found</h3>
+                <p>Try changing your search or filter.</p>
+            </div>
+        </section>
+        <section class="stack-grid">
+            <div class="stack-card">
+                <div class="section-heading">
+                    <div>
+                        <h3>Undo Stack</h3>
+                        <p>Last In, First Out (LIFO)</p>
+                    </div>
+                    <i class="fa-solid fa-layer-group stack-icon"></i>
+                </div>
+                <div class="stack-direction">
+                    <i class="fa-solid fa-arrow-down"></i>
+                    Stack Top
+                </div>
+                <div class="stack-container" id="undoStack"></div>
+                <p class="stack-bottom">Bottom of Stack</p>
+            </div>
+            <div class="stack-card">
+                <div class="section-heading">
+                    <div>
+                        <h3>Redo Stack</h3>
+                        <p>Recently undone operations</p>
+                    </div>
+                    <i class="fa-solid fa-layer-group stack-icon"></i>
+                </div>
+                <div class="stack-direction">
+                    <i class="fa-solid fa-arrow-down"></i>
+                    Stack Top
+                </div>
+                <div class="stack-container" id="redoStack"></div>
+                <p class="stack-bottom">Bottom of Stack</p>
+            </div>
+        </section>
+        <section class="transaction-card">
+            <div class="section-heading">
+                <div>
+                    <h3>Current Transactions</h3>
+                    <p>Live demonstration of changes caused by Undo and Redo.</p>
+                </div>
+            </div>
+            <div class="table-wrapper">
+                <table class="transaction-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Description</th>
+                            <th>Category</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactionBody"></tbody>
+                </table>
+            </div>
+        </section>
+        <section class="information-card">
+            <div class="information-icon">
+                <i class="fa-solid fa-circle-info"></i>
+            </div>
+            <div>
+                <h3>How Undo and Redo Work</h3>
+                <p>Personal Finance Analyzer uses two stacks to manage transaction operations. Undo removes the latest operation from the undo stack and transfers it to the redo stack. Redo restores that operation and moves it back to the undo stack.</p>
+            </div>
+        </section>
+        <footer class="footer">
+            <p>&copy; {{year}} Personal Finance Analyzer</p>
+        </footer>
+    </main>
+</body>
+</html>

@@ -1,0 +1,24 @@
+/* Only the controls needed for plain HTML forms. Existing page styles remain. */
+.server-form { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:8px 0; }
+.server-form input,.server-form select { max-width:100%; padding:8px; border:1px solid #cbd5e1; border-radius:6px; }
+.server-form label {display:flex; flex-direction:column; gap:4px;}
+.server-meter {height:12px; border-radius:6px; background:#e2e8f0; margin:5px 0 12px; overflow:hidden;}
+.server-meter span {display:block; height:100%; background:#2563eb; border-radius:6px;}
+.chart-wrapper,.chart-container {overflow:auto;}
+button[form] {cursor:pointer}
+@media(max-width:900px) {
+    .sidebar { position:relative; transform:none; width:100%; height:auto; }
+    .sidebar .navigation { display:flex; flex-wrap:wrap; gap:5px; }
+    .sidebar .navigation a { flex:1 1 145px; }
+    .menu-toggle {display:none;}
+}
+[hidden] {display:none!important}
+#planSummary, [role="alert"] {padding:12px 0;font-weight:600}
+[role="alert"] {color:#b91c1c}
+.filter-group input, .filter-group label {max-width:100%;min-width:0}
+.filter-group:has([name="minAmount"]) {grid-column:1/-1;display:flex;gap:12px;align-items:center;flex-wrap:wrap;flex-direction:row}
+.filter-group:has([name="minAmount"]) label {display:grid;gap:6px}
+button[form].primary-btn {background:#047857;color:white;border:none;padding:10px 15px;border-radius:8px}
+.category-card,.goal-card,.stack-item,.queue-item {overflow-wrap:anywhere}
+.goal-card p,.category-card p {margin:8px 0}
+#budgetAlerts {margin-bottom:20px}

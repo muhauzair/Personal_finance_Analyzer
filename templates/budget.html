@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budget Management</title>
+    <link rel="stylesheet" href="../Static/css/layout.css">
+    <link rel="stylesheet" href="../Static/css/budget.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+    <aside class="sidebar" id="sidebar">
+        <div class="logo">
+            <i class="fa-solid fa-wallet"></i>
+            <h2>Personal<span>Finance</span></h2>
+        </div>n
+        <p class="menu-heading">MAIN MENU</p>
+        <nav class="navigation">
+            <a href="dashboard.html">
+                <i class="fa-solid fa-table-columns"></i>
+                Dashboard
+            </a>
+            <a href="transaction.html">
+                <i class="fa-solid fa-money-bill-transfer"></i>
+                Transactions
+            </a>
+            <a href="history.html">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                Transaction History
+            </a>
+            <a href="budget.html" class="active">
+                <i class="fa-solid fa-wallet"></i>
+                Budget Management
+            </a>
+            <a href="savings.html">
+                <i class="fa-solid fa-bullseye"></i>
+                Savings Goals
+            </a>
+            <a href="analysis.html">
+                <i class="fa-solid fa-chart-pie"></i>
+                Spending Analysis
+            </a>
+            <p class="menu-heading">TOOLS</p>
+            <a href="activity.html">
+                <i class="fa-solid fa-list-check"></i>
+                Recent Activity
+            </a>
+            <a href="reminders.html">
+                <i class="fa-solid fa-bell"></i>
+                Bill Reminders
+            </a>
+            <a href="graph.html">
+                <i class="fa-solid fa-diagram-project"></i>
+                Graph Analysis
+            </a>
+            <a href="algorithms.html">
+                <i class="fa-solid fa-code"></i>
+                Algorithms
+            </a>
+        </nav>
+        <div class="sidebar-bottom">
+            <a href="/logout" class="logout">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </a>
+        </div>
+    </aside>
+    <main class="main-content">
+        <header class="header">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div>
+                    <h1>Budget Management</h1>
+                    <p id="currentDate"></p>
+                </div>
+            </div>
+            <div class="header-right">
+                <a href="reminders.html" class="notification" aria-label="Bill reminders">
+                    <i class="fa-regular fa-bell"></i>
+                </a>
+                <div class="profile">
+                    <div class="avatar">{{initial}}</div>
+                    <div class="profile-info">
+                        <h4>{{name}}</h4>
+                        <p>Personal Account</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <section class="budget-banner">
+            <div>
+                <h2>Plan better. Spend smarter.</h2>
+                <p>Set spending limits, monitor your expenses and take control of your monthly budget.</p>
+                <span class="month-label">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    {{month}}
+                </span>
+            </div>
+            <i class="fa-solid fa-wallet banner-icon"></i>
+        </section>
+        <section class="summary-cards">
+            <div class="summary-card">
+                <div class="card-top">
+                    <p>Monthly Budget</p>
+                    <div class="card-icon budget-icon">
+                        <i class="fa-solid fa-wallet"></i>
+                    </div>
+                </div>
+                <h2 id="totalBudget"></h2>
+                <span>Your monthly spending limit</span>
+            </div>
+            <div class="summary-card">
+                <div class="card-top">
+                    <p>Total Spent</p>
+                    <div class="card-icon expense-icon">
+                        <i class="fa-solid fa-arrow-trend-down"></i>
+                    </div>
+                </div>
+                <h2 id="totalSpent" class="negative"></h2>
+                <span>Expenses recorded this month</span>
+            </div>
+            <div class="summary-card">
+                <div class="card-top">
+                    <p>Remaining Budget</p>
+                    <div class="card-icon remaining-icon">
+                        <i class="fa-solid fa-money-bill-wave"></i>
+                    </div>
+                </div>
+                <h2 id="remainingBudget" class="positive"></h2>
+                <span>Available spending amount</span>
+            </div>
+            <div class="summary-card">
+                <div class="card-top">
+                    <p>Budget Utilization</p>
+                    <div class="card-icon utilization-icon">
+                        <i class="fa-solid fa-chart-pie"></i>
+                    </div>
+                </div>
+                <h2 id="budgetUtilization"></h2>
+                <span>Percentage of budget used</span>
+            </div>
+        </section>
+        <section class="overview-card">
+            <div class="section-heading">
+                <div>
+                    <h3>Monthly Budget Overview</h3>
+                    <p>Monitor your overall monthly spending.</p>
+                </div>
+                <span id="monthlyStatus" class="status"></span>
+            </div>
+            <div class="progress-amount">
+                <h2 id="overviewSpent"></h2>
+                <p id="overviewBudget"></p>
+            </div>
+            <div class="progress-bar">
+                <div id="monthlyProgress" class="progress-fill"></div>
+            </div>
+            <div class="progress-details">
+                <span id="usedPercentage"></span>
+                <span id="remainingAmount"></span>
+            </div>
+            <form id="monthlyBudgetForm">
+                <div class="input-group">
+                    <label for="monthlyBudget">Update Monthly Budget (PKR)</label>
+                    <div class="monthly-input">
+                        <input type="number" id="monthlyBudget" min="0.01" step="0.01" value="{{limit}}" required>
+                        <button type="submit" class="primary-btn">
+                            <i class="fa-solid fa-pen"></i>
+                            Update Budget
+                        </button>
+                    </div>
+                </div>
+            </form>
+            <p id="monthlyMessage" class="form-message" role="status"></p>
+        </section>
+        <section class="budget-form-card" id="budgetFormCard">
+            <div class="section-heading">
+                <div>
+                    <h3>Set Category Budget</h3>
+                    <p>Create spending limits for individual expense categories.</p>
+                </div>
+            </div>
+            <form id="categoryBudgetForm">
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="budgetCategory">Expense Category</label>
+                        <select id="budgetCategory" required></select>
+                    </div>
+                    <div class="input-group">
+                        <label for="budgetAmount">Budget Limit (PKR)</label>
+                        <input type="number" id="budgetAmount" placeholder="Enter budget amount" min="0.01" step="0.01" required>
+                    </div>
+                </div>
+                <div class="form-buttons">
+                    <button type="reset" class="secondary-btn">
+                        <i class="fa-solid fa-rotate-left"></i>
+                        Clear
+                    </button>
+                    <button type="submit" class="primary-btn">
+                        <i class="fa-solid fa-plus"></i>
+                        Save Budget
+                    </button>
+                </div>
+                <p id="categoryMessage" class="form-message" role="status"></p>
+            </form>
+        </section>
+        <section class="category-section">
+            <div class="section-heading">
+                <div>
+                    <h3>Category-wise Budgets</h3>
+                    <p>Track spending limits for each category.</p>
+                </div>
+                <span id="categoryCount"></span>
+            </div>
+            <div class="category-grid" id="categoryBudgets"></div>
+            <div class="empty-state" id="emptyState" hidden>
+                <i class="fa-solid fa-wallet"></i>
+                <h3>No Category Budgets</h3>
+                <p>Create a category budget to start tracking your spending.</p>
+            </div>
+        </section>
+        <section class="alerts-card">
+            <div class="section-heading">
+                <div>
+                    <h3>
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        Budget Alerts
+                    </h3>
+                    <p>Warnings about your spending limits.</p>
+                </div>
+            </div>
+            <div id="budgetAlerts"></div>
+            <h3>Budget planner</h3>
+            <p>Which whole category limits fit together and use the most of this month's budget?</p>
+            <p id="planSummary">Enter a monthly limit and category limits to see a plan.</p>
+        </section>
+        <footer class="footer">
+            <p>&copy; {{year}} Personal Finance Analyzer</p>
+        </footer>
+    </main>
+</body>
+</html>

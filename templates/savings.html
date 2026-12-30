@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Savings Goals</title>
+    <link rel="stylesheet" href="../Static/css/layout.css">
+    <link rel="stylesheet" href="../Static/css/savings.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+    <aside class="sidebar" id="sidebar">
+        <div class="logo">
+            <i class="fa-solid fa-wallet"></i>
+            <h2>Personal<span>Finance</span></h2>
+        </div>
+        <p class="menu-heading">MAIN MENU</p>
+        <nav class="navigation">
+            <a href="dashboard.html">
+                <i class="fa-solid fa-table-columns"></i>
+                Dashboard
+            </a>
+            <a href="transaction.html">
+                <i class="fa-solid fa-money-bill-transfer"></i>
+                Transactions
+            </a>
+            <a href="history.html">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                Transaction History
+            </a>
+            <a href="budget.html">
+                <i class="fa-solid fa-wallet"></i>
+                Budget Management
+            </a>
+            <a href="savings.html" class="active">
+                <i class="fa-solid fa-bullseye"></i>
+                Savings Goals
+            </a>
+            <a href="analysis.html">
+                <i class="fa-solid fa-chart-pie"></i>
+                Spending Analysis
+            </a>
+            <p class="menu-heading">TOOLS</p>
+            <a href="activity.html">
+                <i class="fa-solid fa-list-check"></i>
+                Recent Activity
+            </a>
+            <a href="reminders.html">
+                <i class="fa-solid fa-bell"></i>
+                Bill Reminders
+            </a>
+            <a href="graph.html">
+                <i class="fa-solid fa-diagram-project"></i>
+                Graph Analysis
+            </a>
+            <a href="algorithms.html">
+                <i class="fa-solid fa-code"></i>
+                Algorithms
+            </a>
+        </nav>
+        <div class="sidebar-bottom">
+            <a href="/logout" class="logout">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </a>
+        </div>
+    </aside>
+    <main class="main-content">
+        <header class="header">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div>
+                    <h1>Savings Goals</h1>
+                    <p id="currentDate"></p>
+                </div>
+            </div>
+            <div class="header-right">
+                <a href="reminders.html" class="notification" aria-label="Bill reminders">
+                    <i class="fa-regular fa-bell"></i>
+                </a>
+                <div class="profile">
+                    <div class="avatar">{{initial}}</div>
+                    <div class="profile-info">
+                        <h4>{{name}}</h4>
+                        <p>Personal Account</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <section class="savings-banner">
+            <div>
+                <h2>Dream big. Save smarter.</h2>
+                <p>Create savings goals, track your progress and turn your financial dreams into reality.</p>
+                <a href="#goalFormCard" class="create-btn">
+                    <i class="fa-solid fa-plus"></i>
+                    Create New Goal
+                </a>
+            </div>
+            <i class="fa-solid fa-piggy-bank banner-icon"></i>
+        </section>
+        <section class="summary-cards">
+            <div class="summary-card">
+                <div class="card-top">
+                    <p>Total Goals</p>
+                    <div class="card-icon blue-icon">
+                        <i class="fa-solid fa-bullseye"></i>
+                    </div>
+                </div>
+                <h2 id="totalGoals">0</h2>
+                <span>All savings goals</span>
+            </div>
+            <div class="summary-card">
+                <div class="card-top">
+                    <p>Total Target</p>
+                    <div class="card-icon purple-icon">
+                        <i class="fa-solid fa-flag"></i>
+                    </div>
+                </div>
+                <h2 id="totalTarget"></h2>
+                <span>Combined savings target</span>
+            </div>
+            <div class="summary-card">
+                <div class="card-top">
+                    <p>Total Saved</p>
+                    <div class="card-icon green-icon">
+                        <i class="fa-solid fa-piggy-bank"></i>
+                    </div>
+                </div>
+                <h2 id="totalSaved" class="positive"></h2>
+                <span>Accumulated savings</span>
+            </div>
+            <div class="summary-card">
+                <div class="card-top">
+                    <p>Completed Goals</p>
+                    <div class="card-icon orange-icon">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                </div>
+                <h2 id="completedGoals">0</h2>
+                <span>Successfully achieved goals</span>
+            </div>
+        </section>
+        <section class="goal-form-card" id="goalFormCard">
+            <div class="section-heading">
+                <div>
+                    <h3 id="formHeading">Create New Savings Goal</h3>
+                    <p>Set a target and start saving for your future.</p>
+                </div>
+            </div>
+            <form id="goalForm">
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label for="goalName">Goal Name</label>
+                        <input type="text" id="goalName" placeholder="e.g. New Laptop" maxlength="60" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="goalCategory">Goal Category</label>
+                        <select id="goalCategory" required>
+                            <option value="">Select category</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Emergency">Emergency Fund</option>
+                            <option value="Education">Education</option>
+                            <option value="Travel">Travel</option>
+                            <option value="Vehicle">Vehicle</option>
+                            <option value="Home">Home</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="targetAmount">Target Amount (PKR)</label>
+                        <input type="number" id="targetAmount" placeholder="Enter target amount" min="0.01" step="0.01" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="initialAmount">Initial Savings (PKR)</label>
+                        <input type="number" id="initialAmount" placeholder="Enter initial savings" min="0" step="0.01" value="0" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="goalDeadline">Target Deadline</label>
+                        <input type="date" id="goalDeadline" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="goalPriority">Priority</label>
+                        <select id="goalPriority" required>
+                            <option value="Low">Low</option>
+                            <option value="Medium" selected>Medium</option>
+                            <option value="High">High</option>
+                        </select>
+                    </div>
+                    <div class="input-group full-width">
+                        <label for="goalDescription">Description (Optional)</label>
+                        <textarea id="goalDescription" rows="3" maxlength="250" placeholder="Why are you saving for this goal?"></textarea>
+                    </div>
+                </div>
+                <div class="form-buttons">
+                    <button type="reset" class="secondary-btn">
+                        <i class="fa-solid fa-rotate-left"></i>
+                        Clear
+                    </button>
+                    <button type="submit" class="primary-btn" id="submitGoal">
+                        <i class="fa-solid fa-plus"></i>
+                        Create Goal
+                    </button>
+                </div>
+                <p id="formMessage" class="form-message" role="status"></p>
+            </form>
+        </section>
+        <section class="goals-section">
+            <div class="section-heading">
+                <div>
+                    <h3>Your Savings Goals</h3>
+                    <p>Track and manage your financial targets.</p>
+                </div>
+                <select id="goalFilter" aria-label="Filter savings goals">
+                    <option value="all">All Goals</option>
+                    <option value="active">In Progress</option>
+                    <option value="completed">Completed</option>
+                    <option value="overdue">Overdue</option>
+                </select>
+            </div>
+            <div class="goals-grid" id="goalsContainer"></div>
+            <div class="empty-state" id="emptyState" hidden>
+                <i class="fa-solid fa-bullseye"></i>
+                <h3>No Savings Goals Found</h3>
+                <p>Create a new goal or change your filter.</p>
+            </div>
+        </section>
+        <footer class="footer">
+            <p>&copy; {{year}} Personal Finance Analyzer</p>
+        </footer>
+    </main>
+    
+</body>
+</html>

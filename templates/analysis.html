@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spending Analysis</title>
+    <link rel="stylesheet" href="../Static/css/layout.css">
+    <link rel="stylesheet" href=".. /Static/css/analysis.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+    <aside class="sidebar" id="sidebar">
+        <div class="logo">
+            <i class="fa-solid fa-wallet"></i>
+            <h2>Personal<span>Finance</span></h2>
+        </div>
+        <p class="menu-heading">MAIN MENU</p>
+        <nav class="navigation">
+            <a href="dashboard.html">
+                <i class="fa-solid fa-table-columns"></i>
+                Dashboard
+            </a>
+            <a href="transaction.html">
+                <i class="fa-solid fa-money-bill-transfer"></i>
+                Transactions
+            </a>
+            <a href="history.html">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                Transaction History
+            </a>
+            <a href="budget.html">
+                <i class="fa-solid fa-wallet"></i>
+                Budget Management
+            </a>
+            <a href="savings.html">
+                <i class="fa-solid fa-bullseye"></i>
+                Savings Goals
+            </a>
+            <a href="analysis.html" class="active">
+                <i class="fa-solid fa-chart-pie"></i>
+                Spending Analysis
+            </a>
+            <p class="menu-heading">TOOLS</p>
+            <a href="activity.html">
+                <i class="fa-solid fa-list-check"></i>
+                Recent Activity
+            </a>
+            <a href="reminders.html">
+                <i class="fa-solid fa-bell"></i>
+                Bill Reminders
+            </a>
+            <a href="graph.html">
+                <i class="fa-solid fa-diagram-project"></i>
+                Graph Analysis
+            </a>
+            <a href="algorithms.html">
+                <i class="fa-solid fa-code"></i>
+                Algorithms
+            </a>
+        </nav>
+        <div class="sidebar-bottom">
+            <a href="/logout" class="logout">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </a>
+        </div>
+    </aside>
+    <main class="main-content">
+        <header class="header">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div>
+                    <h1>Spending Analysis</h1>
+                    <p id="currentDate"></p>
+                </div>
+            </div>
+            <div class="header-right">
+                <a href="reminders.html" class="notification" aria-label="Bill reminders">
+                    <i class="fa-regular fa-bell"></i>
+                </a>
+                <div class="profile">
+                    <div class="avatar">{{initial}}</div>
+                    <div class="profile-info">
+                        <h4>{{name}}</h4>
+                        <p>Personal Account</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <section class="analysis-banner">
+            <div>
+                <h2>Know where your money goes.</h2>
+                <p>Explore your spending habits, compare expenses and make informed financial decisions.</p>
+                <span class="banner-label">
+                    <i class="fa-solid fa-chart-line"></i>
+                    Smart Financial Insights
+                </span>
+            </div>
+            <i class="fa-solid fa-chart-column banner-icon"></i>
+        </section>
+        <section class="filter-card">
+            <div>
+                <h3>Analysis Period</h3>
+                <p>Select a month to view its financial statistics.</p>
+            </div>
+            <div class="filter-controls">
+                <label for="monthFilter">
+                    <i class="fa-regular fa-calendar"></i>
+                    Select Month
+                </label>
+                <select id="monthFilter"></select>
+            </div>
+        </section>
+        <section class="summary-cards">
+            <div class="summary-card">
+                <div class="card-top">
+                    <p>Total Expenses</p>
+                    <div class="card-icon red-icon">
+                        <i class="fa-solid fa-arrow-trend-down"></i>
+                    </div>
+                </div>
+                <h2 id="totalExpenses" class="negative"></h2>
+                <span>Total spending for selected month</span>
+            </div>
+            <div class="summary-card">
+                <div class="card-top">
+                    <p>Highest Expense Category</p>
+                    <div class="card-icon blue-icon">
+                        <i class="fa-solid fa-chart-pie"></i>
+                    </div>
+                </div>
+                <h2 id="highestCategory">-</h2>
+                <span id="highestAmount"></span>
+            </div>
+            <div class="summary-card">
+                <div class="card-top">
+                    <p>Average Daily Expense</p>
+                    <div class="card-icon purple-icon">
+                        <i class="fa-solid fa-calendar-day"></i>
+                    </div>
+                </div>
+                <h2 id="averageExpense"></h2>
+                <span>Average per calendar day</span>
+            </div>
+            <div class="summary-card">
+                <div class="card-top">
+                    <p>Income Spent</p>
+                    <div class="card-icon green-icon">
+                        <i class="fa-solid fa-percent"></i>
+                    </div>
+                </div>
+                <h2 id="incomeSpent">0%</h2>
+                <span>Percentage of income spent</span>
+            </div>
+        </section>
+        <section class="charts-grid">
+            <div class="chart-card">
+                <div class="section-heading">
+                    <div>
+                        <h3>Expense Distribution</h3>
+                        <p>Breakdown of expenses by category.</p>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="expenseChart"></canvas>
+                </div>
+            </div>
+            <div class="chart-card">
+                <div class="section-heading">
+                    <div>
+                        <h3>Category Comparison</h3>
+                        <p>Compare spending across categories.</p>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="categoryChart"></canvas>
+                </div>
+            </div>
+        </section>
+        <section class="chart-card full-chart">
+            <div class="section-heading">
+                <div>
+                    <h3>Monthly Income vs Expenses</h3>
+                    <p>Compare income and expenses for the selected month.</p>
+                </div>
+            </div>
+            <div class="chart-container large-chart">
+                <canvas id="incomeExpenseChart"></canvas>
+            </div>
+        </section>
+        <section class="chart-card full-chart">
+            <div class="section-heading">
+                <div>
+                    <h3>Monthly spending and weekly comparison</h3>
+                    <p>Track changes in your spending over time.</p>
+                </div>
+            </div>
+            <div class="chart-container large-chart">
+                <canvas id="trendChart"></canvas>
+            </div>
+        </section>
+        <section class="breakdown-card">
+            <div class="section-heading">
+                <div>
+                    <h3>Category-wise Spending</h3>
+                    <p>Detailed breakdown of your monthly expenses.</p>
+                </div>
+            </div>
+            <div id="categoryBreakdown"></div>
+        </section>
+        <section class="ranking-card">
+            <div class="section-heading">
+                <div>
+                    <h3>Expense Category Ranking</h3>
+                    <p>Expense categories sorted from highest to lowest.</p>
+                </div>
+                <i class="fa-solid fa-arrow-down-wide-short"></i>
+            </div>
+            <div class="table-wrapper">
+                <table class="ranking-table">
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Category</th>
+                            <th>Amount Spent</th>
+                            <th>Percentage</th>
+                            <th>Spending Level</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rankingBody"></tbody>
+                </table>
+            </div>
+        </section>
+        <section class="insights-card">
+            <div class="section-heading">
+                <div>
+                    <h3>
+                        <i class="fa-solid fa-lightbulb"></i>
+                        Spending Insights
+                    </h3>
+                    <p>Automatically generated observations based on your spending.</p>
+                </div>
+            </div>
+            <div id="spendingInsights"></div>
+        </section>
+        <footer class="footer">
+            <p>&copy; {{year}} Personal Finance Analyzer</p>
+        </footer>
+    </main>
+</body>
+</html>

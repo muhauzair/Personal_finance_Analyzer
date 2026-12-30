@@ -1,0 +1,280 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graph Analysis</title>
+    <link rel="stylesheet" href="../Static/css/layout.css">
+    <link rel="stylesheet" href="../Static/css/graph.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+    <aside class="sidebar" id="sidebar">
+        <div class="logo">
+            <i class="fa-solid fa-wallet"></i>
+            <h2>Personal<span>Finance</span></h2>
+        </div>
+        <p class="menu-heading">MAIN MENU</p>
+        <nav class="navigation">
+            <a href="dashboard.html">
+                <i class="fa-solid fa-table-columns"></i>
+                Dashboard
+            </a>
+            <a href="transaction.html">
+                <i class="fa-solid fa-money-bill-transfer"></i>
+                Transactions
+            </a>
+            <a href="history.html">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                Transaction History
+            </a>
+            <a href="budget.html">
+                <i class="fa-solid fa-wallet"></i>
+                Budget Management
+            </a>
+            <a href="savings.html">
+                <i class="fa-solid fa-bullseye"></i>
+                Savings Goals
+            </a>
+            <a href="analysis.html">
+                <i class="fa-solid fa-chart-pie"></i>
+                Spending Analysis
+            </a>
+            <p class="menu-heading">TOOLS</p>
+            <a href="activity.html">
+                <i class="fa-solid fa-list-check"></i>
+                Recent Activity
+            </a>
+            <a href="reminders.html">
+                <i class="fa-solid fa-bell"></i>
+                Bill Reminders
+            </a>
+            <a href="graph.html" class="active">
+                <i class="fa-solid fa-diagram-project"></i>
+                Graph Analysis
+            </a>
+            <a href="algorithms.html">
+                <i class="fa-solid fa-code"></i>
+                Algorithms
+            </a>
+        </nav>
+        <div class="sidebar-bottom">
+            <a href="/logout" class="logout">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </a>
+        </div>
+    </aside>
+    <main class="main-content">
+        <header class="header">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div>
+                    <h1>Graph Analysis</h1>
+                    <p id="currentDate"></p>
+                </div>
+            </div>
+            <div class="header-right">
+                <a href="reminders.html" class="notification" aria-label="Bill reminders">
+                    <i class="fa-regular fa-bell"></i>
+                </a>
+                <div class="profile">
+                    <div class="avatar">{{initial}}</div>
+                    <div class="profile-info">
+                        <h4>{{name}}</h4>
+                        <p>Personal Account</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <section class="graph-banner">
+            <div>
+                <h2>Discover how your expenses connect.</h2>
+                <p>Explore relationships between financial categories through interactive graph visualization and traversal algorithms.</p>
+                <span class="banner-label">
+                    <i class="fa-solid fa-diagram-project"></i>
+                    Smart Financial Relationships
+                </span>
+            </div>
+            <i class="fa-solid fa-diagram-project banner-icon"></i>
+        </section>
+        <section class="summary-cards">
+            <div class="summary-card">
+                <div class="card-top">
+                    <p>Total Vertices</p>
+                    <div class="card-icon green-icon">
+                        <i class="fa-solid fa-circle-nodes"></i>
+                    </div>
+                </div>
+                <h2 id="vertexCount">0</h2>
+                <span>Financial category nodes</span>
+            </div>
+            <div class="summary-card">
+                <div class="card-top">
+                    <p>Total Edges</p>
+                    <div class="card-icon blue-icon">
+                        <i class="fa-solid fa-share-nodes"></i>
+                    </div>
+                </div>
+                <h2 id="edgeCount">0</h2>
+                <span>Category connections</span>
+            </div>
+            <div class="summary-card">
+                <div class="card-top">
+                    <p>Total Expenses</p>
+                    <div class="card-icon red-icon">
+                        <i class="fa-solid fa-wallet"></i>
+                    </div>
+                </div>
+                <h2 id="totalExpenses" class="negative"></h2>
+                <span>Total recorded spending</span>
+            </div>
+            <div class="summary-card">
+                <div class="card-top">
+                    <p>Graph Type</p>
+                    <div class="card-icon purple-icon">
+                        <i class="fa-solid fa-code-branch"></i>
+                    </div>
+                </div>
+                <h2 class="graph-type">Undirected</h2>
+                <span>Bidirectional connections</span>
+            </div>
+        </section>
+        <section class="graph-card">
+            <div class="section-heading">
+                <div>
+                    <h3>Financial Relationship Graph</h3>
+                    <p>The root shows your overall balance and connections.</p>
+                </div>
+                <i class="fa-solid fa-diagram-project heading-icon"></i>
+            </div>
+            <div class="graph-container">
+                <svg id="financeGraph" viewBox="0 0 900 480" role="img" aria-label="Financial category relationship graph"></svg>
+            </div>
+            <div class="graph-legend">
+                <span><i class="legend-dot root-dot"></i> Root Node</span>
+                <span><i class="legend-dot category-dot"></i> Category</span>
+                <span><i class="legend-dot subcategory-dot"></i> Subcategory</span>
+                <span><i class="legend-dot visited-dot"></i> Visited Node</span>
+            </div>
+        </section>
+        <section class="graph-card">
+            <div class="section-heading">
+                <div>
+                    <h3>Finance overview</h3>
+                    <p>Information about the selected financial category.</p>
+                </div>
+                <i class="fa-solid fa-circle-info heading-icon"></i>
+            </div>
+            <div class="node-details">
+                <div class="detail-box">
+                    <p>Node Name</p>
+                    <h3 id="selectedName"></h3>
+                </div>
+                <div class="detail-box">
+                    <p>Amount</p>
+                    <h3 id="selectedAmount"></h3>
+                </div>
+                <div class="detail-box">
+                    <p>Connected Nodes</p>
+                    <h3 id="selectedDegree"></h3>
+                </div>
+                <div class="detail-box">
+                    <p>Node Type</p>
+                    <h3 id="selectedType">Root</h3>
+                </div>
+            </div>
+            <p class="connection-text" id="selectedConnections"></p>
+        </section>
+        <section class="graph-card">
+            <div class="section-heading">
+                <div>
+                    <h3>Graph Traversal</h3>
+                    <p>Explore the graph using BFS and DFS algorithms.</p>
+                </div>
+                <i class="fa-solid fa-route heading-icon"></i>
+            </div>
+            <div class="traversal-controls">
+                <div class="form-group">
+                    <label for="startVertex">Starting Vertex</label>
+                    <select id="startVertex"></select>
+                </div>
+                
+            </div>
+            <div class="action-buttons">
+                <button class="primary-btn" id="bfsBtn">
+                    <i class="fa-solid fa-layer-group"></i>
+                    Run BFS
+                </button>
+                <button class="dfs-btn" id="dfsBtn">
+                    <i class="fa-solid fa-code-branch"></i>
+                    Run DFS
+                </button>
+                <button class="secondary-btn" id="resetBtn">
+                    <i class="fa-solid fa-arrows-rotate"></i>
+                    Reset Graph
+                </button>
+            </div>
+            <div class="traversal-result">
+                <div class="result-header">
+                    <h4 id="resultTitle">Traversal Result</h4>
+                    <span id="visitedCount"></span>
+                </div>
+                <div class="traversal-path" id="traversalPath">
+                    <p>Select a starting vertex and run an algorithm.</p>
+                </div>
+                <p id="traversalMessage" class="traversal-message" role="status"></p>
+            </div>
+        </section>
+        <section class="graph-card">
+            <div class="section-heading">
+                <div>
+                    <h3>Adjacency List Representation</h3>
+                    <p>Each vertex stores a list of its connected vertices.</p>
+                </div>
+                <i class="fa-solid fa-list heading-icon"></i>
+            </div>
+            <div id="adjacencyList" class="adjacency-list"></div>
+        </section>
+        <section class="algorithm-grid">
+            <div class="algorithm-card">
+                <div class="algorithm-icon green-icon">
+                    <i class="fa-solid fa-layer-group"></i>
+                </div>
+                <h3>Breadth First Search</h3>
+                <p>BFS explores all neighboring vertices before moving to the next level. It uses a Queue data structure.</p>
+                <div class="complexity">
+                    <span>Data Structure: Queue</span>
+                    <span>Time: O(V + E)</span>
+                    <span>Auxiliary Space: O(V)</span>
+                </div>
+            </div>
+            <div class="algorithm-card">
+                <div class="algorithm-icon purple-icon">
+                    <i class="fa-solid fa-code-branch"></i>
+                </div>
+                <h3>Depth First Search</h3>
+                <p>DFS explores a branch as deeply as possible before backtracking. It uses a Stack or recursion.</p>
+                <div class="complexity">
+                    <span>Data Structure: Stack</span>
+                    <span>Time: O(V + E)</span>
+                    <span>Auxiliary Space: O(V)</span>
+                </div>
+            </div>
+        </section>
+        <section class="information-card">
+            <i class="fa-solid fa-circle-info"></i>
+            <div>
+                <h3>Why Graphs in Personal Finance?</h3>
+                <p>Graphs help represent relationships between expenses, categories and subcategories. Traversal algorithms allow us to explore these connections systematically and understand the structure of financial records.</p>
+            </div>
+        </section>
+        <footer class="footer">
+            <p>&copy; {{year}} Personal Finance Analyzer</p>
+        </footer>
+    </main>
+</body>
+</html>

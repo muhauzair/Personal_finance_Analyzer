@@ -1,0 +1,521 @@
+
+.reminder-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(120deg, #064e3b, #059669, #0d9488);
+    color: white;
+    padding: 30px;
+    border-radius: 16px;
+    margin-bottom: 25px;
+    overflow: hidden;
+}
+.reminder-banner h2 {
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+.reminder-banner p {
+    color: #d1fae5;
+    font-size: 14px;
+    line-height: 1.7;
+}
+.banner-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 10px 15px;
+    border-radius: 8px;
+    margin-top: 18px;
+    font-size: 13px;
+}
+.banner-icon {
+    font-size: 100px;
+    color: rgba(255, 255, 255, 0.2);
+    margin: 0 25px;
+}
+.summary-cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+.summary-card {
+    background: white;
+    border: 1px solid #e5eae7;
+    padding: 20px;
+    border-radius: 14px;
+    transition: 0.3s;
+}
+.summary-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.07);
+}
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+.card-top p {
+    font-size: 13px;
+    color: #64748b;
+}
+.card-icon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 11px;
+    font-size: 18px;
+}
+.orange-icon {
+    background: #ffedd5;
+    color: #ea580c;
+}
+.red-icon {
+    background: #fee2e2;
+    color: #dc2626;
+}
+.green-icon {
+    background: #dcfce7;
+    color: #059669;
+}
+.blue-icon {
+    background: #dbeafe;
+    color: #2563eb;
+}
+.summary-card h2 {
+    font-size: 25px;
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+}
+.summary-card span {
+    font-size: 11px;
+    color: #64748b;
+}
+.reminder-card {
+    background: white;
+    border: 1px solid #e5eae7;
+    padding: 25px;
+    border-radius: 14px;
+    margin-bottom: 25px;
+}
+.heading-icon {
+    color: #059669;
+    font-size: 23px;
+}
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+.form-group label {
+    color: #334155;
+    font-size: 13px;
+    font-weight: bold;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: #f9fbfa;
+    font-size: 14px;
+    font-family: inherit;
+    color: #334155;
+    outline: none;
+    transition: 0.2s;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #059669;
+    box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.1);
+}
+.form-group textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+.full-width {
+    grid-column: 1 / -1;
+}
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+}
+.primary-btn,
+.secondary-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+    font-family: inherit;
+}
+.primary-btn {
+    background: #059669;
+    color: white;
+    border: 1px solid #059669;
+}
+.primary-btn:hover {
+    background: #047857;
+}
+.secondary-btn {
+    background: white;
+    color: #64748b;
+    border: 1px solid #d1d5db;
+}
+.secondary-btn:hover {
+    background: #f1f5f4;
+}
+.primary-btn:disabled {
+    background: #e5e7eb;
+    color: #94a3b8;
+    border-color: #e5e7eb;
+    cursor: not-allowed;
+}
+.message {
+    font-size: 13px;
+    line-height: 1.6;
+    border-radius: 8px;
+}
+.message.success {
+    background: #dcfce7;
+    color: #15803d;
+    padding: 12px;
+    margin-top: 15px;
+}
+.message.error {
+    background: #fee2e2;
+    color: #dc2626;
+    padding: 12px;
+    margin-top: 15px;
+}
+.next-bill-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    padding: 24px;
+    border-radius: 14px;
+    margin-bottom: 25px;
+}
+.next-bill-icon {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #d1fae5;
+    color: #059669;
+    border-radius: 13px;
+    font-size: 25px;
+    flex-shrink: 0;
+}
+.next-bill-details {
+    flex: 1;
+    min-width: 0;
+}
+.next-bill-details p {
+    color: #047857;
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+.next-bill-details h3 {
+    font-size: 19px;
+    color: #064e3b;
+    margin-bottom: 7px;
+    overflow-wrap: anywhere;
+}
+.next-bill-details span {
+    font-size: 13px;
+    color: #64748b;
+    line-height: 1.6;
+}
+.filter-controls {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    background: #f9fbfa;
+    border: 1px solid #d1d5db;
+    padding: 12px 15px;
+    border-radius: 8px;
+}
+.search-box i {
+    color: #64748b;
+}
+.search-box input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 13px;
+}
+.filter-controls select {
+    padding: 12px 15px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: #f9fbfa;
+    color: #334155;
+    font-size: 13px;
+    outline: none;
+}
+.search-box:focus-within,
+.filter-controls select:focus {
+    border-color: #059669;
+}
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+.bill-table {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: collapse;
+    text-align: left;
+}
+.bill-table th {
+    background: #f3f6f5;
+    color: #64748b;
+    font-size: 12px;
+    padding: 15px;
+    white-space: nowrap;
+}
+.bill-table td {
+    padding: 16px 15px;
+    font-size: 13px;
+    border-bottom: 1px solid #e5eae7;
+}
+.bill-table tbody tr:last-child td {
+    border-bottom: none;
+}
+.bill-table tbody tr:hover {
+    background: #f9fbfa;
+}
+.bill-name {
+    font-weight: bold;
+    color: #334155;
+}
+.bill-description {
+    display: block;
+    font-size: 11px;
+    color: #64748b;
+    margin-top: 5px;
+    overflow-wrap: anywhere;
+    max-width: 200px;
+}
+.bill-status {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+.bill-status.upcoming {
+    background: #dbeafe;
+    color: #2563eb;
+}
+.bill-status.due-soon {
+    background: #fef3c7;
+    color: #b45309;
+}
+.bill-status.due-today {
+    background: #ffedd5;
+    color: #ea580c;
+}
+.bill-status.overdue {
+    background: #fee2e2;
+    color: #dc2626;
+}
+.bill-status.paid {
+    background: #dcfce7;
+    color: #15803d;
+}
+.position-label {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: #f1f5f4;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: bold;
+}
+.position-label.front {
+    background: #d1fae5;
+    color: #047857;
+}
+.empty-row {
+    text-align: center;
+    color: #64748b;
+    padding: 30px !important;
+}
+.queue-labels {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+.queue-labels span {
+    font-size: 12px;
+    font-weight: bold;
+    color: #059669;
+}
+.queue-labels span:last-child {
+    color: #2563eb;
+}
+.queue-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    overflow-x: auto;
+    border-top: 3px solid #94a3b8;
+    border-bottom: 3px solid #94a3b8;
+    padding: 18px 10px;
+    min-height: 130px;
+}
+.queue-item {
+    min-width: 150px;
+    flex-shrink: 0;
+    padding: 16px;
+    background: #f1f5f4;
+    border: 1px solid #e5eae7;
+    border-radius: 10px;
+    text-align: center;
+}
+.queue-item.front {
+    background: #d1fae5;
+    border-color: #059669;
+}
+.queue-item.rear {
+    border-color: #3b82f6;
+}
+.queue-item h4 {
+    font-size: 13px;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+    max-width: 170px;
+}
+.queue-item p {
+    font-size: 12px;
+    color: #64748b;
+    margin-bottom: 8px;
+}
+.queue-item span {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: bold;
+    color: #047857;
+}
+.queue-empty {
+    color: #94a3b8;
+    font-size: 14px;
+    text-align: center;
+    width: 100%;
+}
+.queue-information {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+    font-size: 13px;
+    color: #64748b;
+}
+.queue-information strong {
+    color: #059669;
+}
+.information-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    padding: 22px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+.information-card > i {
+    color: #2563eb;
+    font-size: 23px;
+}
+.information-card h3 {
+    color: #1d4ed8;
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+.information-card p {
+    color: #475569;
+    font-size: 13px;
+    line-height: 1.8;
+}
+.reset-container {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 20px;
+}
+@media (max-width: 1250px) {
+    .summary-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (max-width: 650px) {
+    .summary-cards,
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    .reminder-banner {
+        padding: 22px;
+    }
+    .reminder-banner h2 {
+        font-size: 22px;
+    }
+    .banner-icon {
+        display: none;
+    }
+    .reminder-card {
+        padding: 17px;
+    }
+    .filter-controls {
+        flex-direction: column;
+    }
+    .next-bill-card {
+        flex-wrap: wrap;
+        padding: 18px;
+    }
+    .next-bill-card button {
+        width: 100%;
+    }
+    .form-actions button {
+        width: 100%;
+    }
+    .queue-labels span {
+        font-size: 10px;
+    }
+}

@@ -1,0 +1,63 @@
+<!Doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up</title>
+    <link rel="stylesheet" href="../Static/css/signup.css">
+</head>
+<body>
+    <div class="container">
+        <div class="left-section">
+            <div class="brand">
+                Personal <span>Finance Analyzer</span>
+            </div>
+            <div class = "intro">
+                <h1>
+                    Start managing your finances with clarity and control.
+                </h1>
+                <p>
+                    Track your expenses, manage your budgets and achieve your savings goals with Personal Finance Analyzer.
+                </p>
+            </div>
+            <div class = "bottom-text">
+                Spend wisely. Save smarter
+            </div>
+        </div>
+        <div class="right-section">
+            <div class="form-container">
+                <h2>Create your account</h2>
+                <p class="subtitle">
+                    Start your finanical journey today.
+                </p>
+                <form method="post">
+                    <div class="input-group">
+                        <label for="FullName">Full Name:</label>
+                        <input type="text" id="FullName" name="FullName" placeholder="Enter your full name" autocomplete="full-name" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="UserName">User Name:</label>
+                        <input type="text" id="UserName" name="UserName" placeholder="Enter your user name" autocomplete="username" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="Email">Email:</label>
+                        <input type="email" id="Email" name="Email" placeholder="Enter your email" autocomplete="email" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="Password">Password:</label>
+                        <input type="password" id="Password" name="Password" placeholder="Enter your password" autocomplete="new-password" minlength="8" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="ConfirmPassword">Confirm Password:</label>
+                        <input type="password" id="ConfirmPassword" name="ConfirmPassword" placeholder="Confirm your password" autocomplete="new-password" required>
+                    </div>
+                    <button type="submit" class ="signup-btn">Create Account</button>
+                    <p class="login-tex">
+                        Already have an account? <a href="signin.html">Sign in</a>
+                    </p>
+                </form>
+            </div>
+        </div>        
+    </div>
+</body>
+</html>

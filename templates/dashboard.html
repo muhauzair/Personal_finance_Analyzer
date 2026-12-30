@@ -1,0 +1,243 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartSpend | Dashboard</title>
+    <link rel="stylesheet" href="../Static/css/layout.css">
+    <link rel="stylesheet" href="../Static/css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+    <aside class="sidebar" id="sidebar">
+        <div class="logo">
+            <i class="fa-solid fa-wallet"></i>
+            <h2>Personal<span>Finance</span></h2>
+        </div>
+        <p class="menu-heading">MAIN MENU</p>
+        <nav class="navigation">
+            <a href="dashboard.html" class="active">
+                <i class="fa-solid fa-table-columns"></i>
+                Dashboard
+            </a>
+            <a href="transaction.html">
+                <i class="fa-solid fa-money-bill-transfer"></i>
+                Transactions
+            </a>
+            <a href="history.html">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                Transaction History
+            </a>
+            <a href="budget.html">
+                <i class="fa-solid fa-wallet"></i>
+                Budget Management
+            </a>
+            <a href="savings.html">
+                <i class="fa-solid fa-bullseye"></i>
+                Savings Goals
+            </a>
+            <a href="analysis.html">
+                <i class="fa-solid fa-chart-pie"></i>
+                Spending Analysis
+            </a>
+            <p class="menu-heading">TOOLS</p>
+            <a href="activity.html">
+                <i class="fa-solid fa-list-check"></i>
+                Recent Activity
+            </a>
+            <a href="reminders.html">
+                <i class="fa-solid fa-bell"></i>
+                Bill Reminders
+            </a>
+            <a href="graph.html">
+                <i class="fa-solid fa-diagram-project"></i>
+                Graph Analysis
+            </a>
+            <a href="algorithms.html">
+                <i class="fa-solid fa-code"></i>
+                Algorithms
+            </a>
+        </nav>
+        <div class="sidebar-bottom">
+            <a href="/logout" class="logout">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </a>
+        </div>
+    </aside>
+    <main class="main-content">
+        <header class="header">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div>
+                    <h1>Dashboard</h1>
+                    <p id="currentDate"></p>
+                </div>
+            </div>
+            <div class="header-right">
+                <a href="reminders.html" class="notification" aria-label="Bill reminders">
+                    <i class="fa-regular fa-bell"></i>
+                </a>
+                <div class="profile">
+                    <div class="avatar">{{initial}}</div>
+                    <div class="profile-info">
+                        <h4>{{name}}</h4>
+                        <p>Personal Account</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <section class="welcome-banner">
+            <div>
+                <h2>Welcome back, {{first}}!</h2>
+                <p>Take control of your finances, track your expenses and achieve your financial goals.</p>
+                <a href="transaction.html" class="add-btn">
+                    <i class="fa-solid fa-plus"></i>
+                    Add Transaction
+                </a>
+            </div>
+            <div class="banner-icon">
+                <i class="fa-solid fa-chart-line"></i>
+            </div>
+        </section>
+        <section class="summary-cards">
+            <div class="summary-card">
+                <div class="card-top">
+                    <p>Total Balance</p>
+                    <div class="card-icon balance-icon">
+                        <i class="fa-solid fa-wallet"></i>
+                    </div>
+                </div>
+                <h2 id="totalBalance"></h2>
+                <span class="card-description">Income minus expenses</span>
+            </div>
+            <div class="summary-card">
+                <div class="card-top">
+                    <p>Total Income</p>
+                    <div class="card-icon income-icon">
+                        <i class="fa-solid fa-arrow-trend-up"></i>
+                    </div>
+                </div>
+                <h2 id="totalIncome"></h2>
+                <span class="positive">Income received this month</span>
+            </div>
+            <div class="summary-card">
+                <div class="card-top">
+                    <p>Total Expenses</p>
+                    <div class="card-icon expense-icon">
+                        <i class="fa-solid fa-arrow-trend-down"></i>
+                    </div>
+                </div>
+                <h2 id="totalExpenses"></h2>
+                <span class="negative">Expenses recorded this month</span>
+            </div>
+            <div class="summary-card">
+                <div class="card-top">
+                    <p>Total Savings</p>
+                    <div class="card-icon savings-icon">
+                        <i class="fa-solid fa-piggy-bank"></i>
+                    </div>
+                </div>
+                <h2 id="totalSavings"></h2>
+                <span class="savings-text">Allocated towards savings goals</span>
+            </div>
+        </section>
+        <section class="charts-container">
+            <div class="chart-card">
+                <div class="section-heading">
+                    <div>
+                        <h3>Income vs Expenses</h3>
+                        <p>Monthly financial overview</p>
+                    </div>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="incomeExpenseChart"></canvas>
+                </div>
+            </div>
+            <div class="chart-card">
+                <div class="section-heading">
+                    <div>
+                        <h3>Expense Breakdown</h3>
+                        <p>Spending by category</p>
+                    </div>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="expenseChart"></canvas>
+                </div>
+            </div>
+        </section>
+        <section class="progress-container">
+            <div class="progress-card">
+                <div class="section-heading">
+                    <h3>
+                        <i class="fa-solid fa-wallet"></i>
+                        Monthly Budget
+                    </h3>
+                    <a href="budget.html">View Details</a>
+                </div>
+                <div class="progress-amount">
+                    <h2 id="dashboardBudgetSpent"></h2>
+                    <p id="dashboardBudgetLimit"></p>
+                </div>
+                <div class="progress-bar">
+                    <div class="budget-progress"></div>
+                </div>
+                <div class="progress-details">
+                    <span id="dashboardBudgetUsed"></span>
+                    <span id="dashboardBudgetRemaining"></span>
+                </div>
+            </div>
+            <div class="progress-card">
+                <div class="section-heading">
+                    <h3>
+                        <i class="fa-solid fa-bullseye"></i>
+                        Savings Goal
+                    </h3>
+                    <a href="savings.html">View Details</a>
+                </div>
+                <div class="progress-amount">
+                    <h2 id="dashboardSaved"></h2>
+                    <p id="dashboardTarget"></p>
+                </div>
+                <div class="progress-bar">
+                    <div class="saving-progress"></div>
+                </div>
+                <div class="progress-details">
+                    <span id="dashboardSavingPercent"></span>
+                    <span id="dashboardSavingRemaining"></span>
+                </div>
+            </div>
+        </section>
+        <section class="transactions-card">
+            <div class="section-heading">
+                <div>
+                    <h3>Recent Transactions</h3>
+                    <p>Your latest financial activities</p>
+                </div>
+                <a href="history.html">View All</a>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Description</th>
+                            <th>Category</th>
+                            <th>Date</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+        <footer class="footer">
+            <p>&copy; {{year}} SmartSpend | Personal Finance Analyzer</p>
+        </footer>
+    </main>
+</body>
+</html>

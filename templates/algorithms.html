@@ -1,0 +1,376 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algorithms</title>
+    <link rel="stylesheet" href="../Static/css/layout.css">
+    <link rel="stylesheet" href="../Static/css/algorithms.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+    <aside class="sidebar" id="sidebar">
+        <div class="logo">
+            <i class="fa-solid fa-wallet"></i>
+            <h2>Personal<span>Finance</span></h2>
+        </div>
+        <p class="menu-heading">MAIN MENU</p>
+        <nav class="navigation">
+            <a href="dashboard.html">
+                <i class="fa-solid fa-table-columns"></i>
+                Dashboard
+            </a>
+            <a href="transaction.html">
+                <i class="fa-solid fa-money-bill-transfer"></i>
+                Transactions
+            </a>
+            <a href="history.html">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                Transaction History
+            </a>
+            <a href="budget.html">
+                <i class="fa-solid fa-wallet"></i>
+                Budget Management
+            </a>
+            <a href="savings.html">
+                <i class="fa-solid fa-bullseye"></i>
+                Savings Goals
+            </a>
+            <a href="analysis.html">
+                <i class="fa-solid fa-chart-pie"></i>
+                Spending Analysis
+            </a>
+            <p class="menu-heading">TOOLS</p>
+            <a href="activity.html">
+                <i class="fa-solid fa-list-check"></i>
+                Recent Activity
+            </a>
+            <a href="reminders.html">
+                <i class="fa-solid fa-bell"></i>
+                Bill Reminders
+            </a>
+            <a href="graph.html">
+                <i class="fa-solid fa-diagram-project"></i>
+                Graph Analysis
+            </a>
+            <a href="algorithms.html" class="active">
+                <i class="fa-solid fa-code"></i>
+                Algorithms
+            </a>
+        </nav>
+        <div class="sidebar-bottom">
+            <a href="/logout" class="logout">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </a>
+        </div>
+    </aside>
+    <main class="main-content">
+        <header class="header">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div>
+                    <h1>Algorithm Demonstration</h1>
+                    <p id="currentDate"></p>
+                </div>
+            </div>
+            <div class="header-right">
+                <a href="reminders.html" class="notification" aria-label="Bill reminders">
+                    <i class="fa-regular fa-bell"></i>
+                </a>
+                <div class="profile">
+                    <div class="avatar">{{initial}}</div>
+                    <div class="profile-info">
+                        <h4>{{name}}</h4>
+                        <p>Personal Account</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <section class="algorithm-banner">
+            <div>
+                <h2>Explore the power of algorithms.</h2>
+                <p>Visualize searching, sorting and data structures using financial transaction records.</p>
+                <span class="banner-label">
+                    <i class="fa-solid fa-laptop-code"></i>
+                    Interactive DSA Laboratory
+                </span>
+            </div>
+            <i class="fa-solid fa-code banner-icon"></i>
+        </section>
+        <section class="summary-cards">
+            <div class="summary-card">
+                <div class="card-icon green-icon">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+                <p>Searching Algorithms</p>
+                <h2>2</h2>
+            </div>
+            <div class="summary-card">
+                <div class="card-icon blue-icon">
+                    <i class="fa-solid fa-arrow-down-wide-short"></i>
+                </div>
+                <p>Sorting Algorithms</p>
+                <h2>4</h2>
+            </div>
+            <div class="summary-card">
+                <div class="card-icon purple-icon">
+                    <i class="fa-solid fa-diagram-project"></i>
+                </div>
+                <p>Data Structures</p>
+                <h2>2</h2>
+            </div>
+            <div class="summary-card">
+                <div class="card-icon orange-icon">
+                    <i class="fa-solid fa-database"></i>
+                </div>
+                <p>Transactions</p>
+                <h2 id="transactionCount"></h2>
+            </div>
+        </section>
+        <section class="algorithm-card">
+            <div class="section-heading">
+                <div>
+                    <h3>Searching and Sorting Visualizer</h3>
+                    <p>Choose an algorithm and observe how it processes transaction amounts.</p>
+                </div>
+                <i class="fa-solid fa-chart-column heading-icon"></i>
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="algorithmSelect">Select Algorithm</label>
+                    <select id="algorithmSelect">
+                        <optgroup label="Sorting Algorithms">
+                            <option value="bubble">Bubble Sort</option>
+                            <option value="selection">Selection Sort</option>
+                            <option value="insertion">Insertion Sort</option>
+                            <option value="merge">Merge Sort</option>
+                        </optgroup>
+                        <optgroup label="Searching Algorithms">
+                            <option value="linear">Linear Search</option>
+                            <option value="binary">Binary Search</option>
+                        </optgroup>
+                    </select>
+                </div>
+                
+                <div class="form-group full-width" id="searchGroup" hidden>
+                    <label for="searchAmount">Search Amount (PKR)</label>
+                    <input type="number" id="searchAmount" min="0" step=".01" placeholder="Enter amount to search">
+                </div>
+            </div>
+            <div class="algorithm-info">
+                <h4 id="algorithmName">Bubble Sort</h4>
+                <p id="algorithmDescription"></p>
+                <div class="complexity-tags">
+                    <span id="timeComplexity"></span>
+                    <span id="spaceComplexity"></span>
+                </div>
+            </div>
+            <div class="visualizer-wrapper">
+                <div class="array-container" id="arrayContainer"></div>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="primary-btn" id="runBtn">
+                    <i class="fa-solid fa-play"></i>
+                    Run Algorithm
+                </button>
+                <button class="secondary-btn" id="shuffleBtn">
+                    <i class="fa-solid fa-shuffle"></i>
+                    Shuffle Data
+                </button>
+                <button class="secondary-btn" id="resetBtn">
+                    <i class="fa-solid fa-arrows-rotate"></i>
+                    Reset
+                </button>
+            </div>
+            <div class="performance-grid">
+                <div class="performance-card">
+                    <p>Input size</p>
+                    <h3 id="inputCount">0</h3>
+                </div>
+                <div class="performance-card">
+                    <p>Distinct amounts</p>
+                    <h3 id="uniqueCount">0</h3>
+                </div>
+                <div class="performance-card">
+                    <p>Execution Time</p>
+                    <h3 id="executionTime">0 ms</h3>
+                </div>
+                <div class="performance-card">
+                    <p>Result</p>
+                    <h3 id="algorithmResult">Ready</h3>
+                </div>
+            </div>
+            <p class="status-message" id="algorithmMessage" role="status">Select an algorithm to begin.</p>
+            <div class="operation-log">
+                <h4>Operation Log</h4>
+                <div id="operationLog"></div>
+            </div>
+        </section>
+        <section class="algorithm-card">
+            <div class="section-heading">
+                <div>
+                    <h3>Binary Search Tree</h3>
+                    <p>Insert and search transaction amounts using a BST.</p>
+                </div>
+                <i class="fa-solid fa-sitemap heading-icon"></i>
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="treeAmount">Transaction Amount</label>
+                    <input type="number" id="treeAmount" min=".01" step=".01" placeholder="Enter amount">
+                </div>
+                <div class="form-group">
+                    <label for="traversalSelect">Tree Traversal</label>
+                    <select id="traversalSelect">
+                        <option value="inorder">Inorder</option>
+                        <option value="preorder">Preorder</option>
+                        <option value="postorder">Postorder</option>
+                    </select>
+                </div>
+            </div>
+            <div class="action-buttons">
+                <button class="primary-btn" id="insertTreeBtn">
+                    <i class="fa-solid fa-plus"></i>
+                    Insert Node
+                </button>
+                <button class="secondary-btn" id="searchTreeBtn">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    Search Node
+                </button>
+                <button class="secondary-btn" id="traverseTreeBtn">
+                    <i class="fa-solid fa-route"></i>
+                    Traverse Tree
+                </button>
+                <button class="secondary-btn" id="resetTreeBtn">
+                    <i class="fa-solid fa-arrows-rotate"></i>
+                    Reset Tree
+                </button>
+            </div>
+            <div class="tree-container">
+                <svg id="bstGraph" viewBox="0 0 900 350" role="img" aria-label="Binary search tree"></svg>
+            </div>
+            <div class="tree-result">
+                <h4>BST Operation Result</h4>
+                <p id="treeResult" role="status">Select a BST operation.</p>
+            </div>
+        </section>
+        <section class="algorithm-card">
+            <div class="section-heading">
+                <div>
+                    <h3>Hash Table Demonstration</h3>
+                    <p>Retrieve transaction records using their unique transaction IDs.</p>
+                </div>
+                <i class="fa-solid fa-hashtag heading-icon"></i>
+            </div>
+            <div class="hash-controls">
+                <div class="form-group">
+                    <label for="hashSearch">Transaction ID</label>
+                    <input type="text" id="hashSearch" placeholder="Transaction ID">
+                </div>
+                <button class="primary-btn" id="hashSearchBtn">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    Search Transaction
+                </button>
+            </div>
+            <div class="hash-information">
+                <span>Table Size: <strong id="bucketCount"></strong></span>
+                <span>Records: <strong id="hashCount"></strong></span>
+                <span>Collision Handling: <strong>Separate Chaining</strong></span>
+            </div>
+            <div id="hashTableContainer" class="hash-table-container"></div>
+            <div class="tree-result">
+                <h4>Hash Search Result</h4>
+                <p id="hashResult" role="status">Enter a transaction ID to search.</p>
+            </div>
+        </section>
+        <section class="algorithm-card">
+            <div class="section-heading">
+                <div>
+                    <h3>Algorithm Complexity Comparison</h3>
+                    <p>Compare the theoretical performance of different algorithms.</p>
+                </div>
+            </div>
+            <div class="table-wrapper">
+                <table class="complexity-table">
+                    <thead>
+                        <tr>
+                            <th>Algorithm</th>
+                            <th>Best Case</th>
+                            <th>Average Case</th>
+                            <th>Worst Case</th>
+                            <th>Auxiliary Space</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Linear Search</td>
+                            <td>O(1)</td>
+                            <td>O(n)</td>
+                            <td>O(n)</td>
+                            <td>O(1)</td>
+                        </tr>
+                        <tr>
+                            <td>Binary Search</td>
+                            <td>O(1)</td>
+                            <td>O(log n)</td>
+                            <td>O(log n)</td>
+                            <td>O(1)</td>
+                        </tr>
+                        <tr>
+                            <td>Bubble Sort</td>
+                            <td>O(n)</td>
+                            <td>O(n²)</td>
+                            <td>O(n²)</td>
+                            <td>O(1)</td>
+                        </tr>
+                        <tr>
+                            <td>Selection Sort</td>
+                            <td>O(n²)</td>
+                            <td>O(n²)</td>
+                            <td>O(n²)</td>
+                            <td>O(1)</td>
+                        </tr>
+                        <tr>
+                            <td>Insertion Sort</td>
+                            <td>O(n)</td>
+                            <td>O(n²)</td>
+                            <td>O(n²)</td>
+                            <td>O(1)</td>
+                        </tr>
+                        <tr>
+                            <td>Merge Sort</td>
+                            <td>O(n log n)</td>
+                            <td>O(n log n)</td>
+                            <td>O(n log n)</td>
+                            <td>O(n)</td>
+                        </tr>
+                        <tr>
+                            <td>BST Search</td>
+                            <td>O(1)</td>
+                            <td>O(log n)*</td>
+                            <td>O(n)</td>
+                            <td>O(1)</td>
+                        </tr>
+                        <tr>
+                            <td>Hash Search</td>
+                            <td>O(1)</td>
+                            <td>O(1)*</td>
+                            <td>O(n)</td>
+                            <td>O(1)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="complexity-note">*Average BST performance assumes a reasonably balanced tree. Average hash performance assumes good distribution and a controlled load factor. Complexities exclude visualization overhead and binary search preprocessing.</p>
+        </section>
+        <footer class="footer">
+            <p>&copy; {{year}} Personal Finance Analyzer</p>
+        </footer>
+    </main>
+</body>
+</html>
