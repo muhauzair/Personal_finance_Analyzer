@@ -1,6 +1,5 @@
 """Connect only to the Supabase session pooler. Credentials stay in memory."""
 from contextlib import contextmanager
-from getpass import getpass
 from urllib.parse import urlsplit
 import re
 
@@ -21,18 +20,6 @@ def parse_pooler(uri):
                 sslmode="require",connect_timeout=20,application_name="SmartSpend")
 
 
-def settings():
-    uri = input("Paste the Session pooler URI unchanged, including [YOUR-DATABASE-PASSWORD]: ")
-    try:
-        config = parse_pooler(uri)
-    except ValueError:
-        raise ValueError("[URI] Copy the entire Session pooler URI on port 5432 from Connect.") from None
-    config["password"] = getpass("Supabase database password (hidden): ")
-    if config["password"].startswith(("postgres://","postgresql://")) or config["password"] in ("[YOUR-DATABASE-PASSWORD]", "[YOUR-PASSWORD]"):
-        raise ValueError("[INPUT] Enter only the database password at the hidden prompt.")
-    if not config["password"]:
-        raise ValueError("A database password is required.")
-    return config
 
 
 @contextmanager
