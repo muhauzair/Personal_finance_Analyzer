@@ -1,4 +1,5 @@
 # SmartSpend for Railway
+For an existing deployment, follow [OTP_SETUP.md](OTP_SETUP.md) before uploading. Signup requires a verified Brevo sender and API key.
 
 1. Extract the archive and upload the contents to a new private GitHub repository. Dockerfile, app.py, requirements.txt and the four folders belong at the repository root.
 2. At https://railway.com/new choose Deploy from GitHub repo and connect that repository.

@@ -7,7 +7,8 @@ from flask import Flask, request, session, redirect, abort
 from cachetools import TTLCache
 import psycopg
 from database.connection import connect, parse_pooler
-from database.accounts import authenticate
+from database.accounts import authenticate, prepare_signup, create_verified
+import verification
 from database.repository import load, save
 from views import ROOT, Page, esc, render
 from actions import handle_action
@@ -55,8 +56,18 @@ def forms(html):
                   f'<input type="hidden" name="_csrf" value="{token}">',html,flags=re.I)
 
 
+def signed_in(uid):
+    verification.pending.pop(session.get("pending"),None)
+    session.clear()
+    session.permanent=True
+    session["uid"]=uid
+    session["csrf"]=secrets.token_hex(32)
+    return redirect("/",303)
+
+
 @app.get("/logout")
 def logout():
+    verification.pending.pop(session.get("pending"),None)
     labs.pop(session.get("csrf"),None)
     session.clear()
     return redirect("/signin.html")
@@ -72,19 +83,52 @@ def show(page):
     token = session.get("csrf","")
     if post and (not token or not secrets.compare_digest(token.encode(),fields.get("_csrf","").encode())):
         return "Session expired. Reload the page and try again.",403
-    if page in ("signin","signup"):
-        html = Page(page).finish()
+    if page == "verify":
+        challenge = session.get("pending")
+        item = verification.pending.get(challenge)
+        notice = session.pop("notice","")
+        if not item:
+            session.pop("pending",None)
+            session["signup_error"] = "Verification expired. Please start signup again."
+            return redirect("/signup.html",303)
         if post:
             try:
+                if fields.get("action") == "resend":
+                    session["pending"] = verification.issue(item["account"],token,challenge)
+                    session["notice"] = "New code sent. Use the latest email."
+                    return redirect("/verify.html",303)
+                account = verification.consume(challenge,fields.get("code","").strip())
                 with connect(database()) as sql:
-                    uid = authenticate(sql,fields,page=="signup")
+                    uid = create_verified(sql,account)
+                return signed_in(uid)
+            except ValueError as exc:
+                notice = str(exc)
+                if challenge not in verification.pending:
+                    session.pop("pending",None)
+                    session["signup_error"] = notice
+                    return redirect("/signup.html",303)
+        local,domain = item["account"][2].rsplit("@",1)
+        html = Page("verify")
+        html.content(destination=local[0]+"***@"+domain, notice=notice)
+        return forms(html.finish())
+    if page in ("signin","signup"):
+        html = Page(page).finish()
+        if page=="signup" and not post and "signup_error" in session:
+            html = html.replace('<form method="post">',f'<p role="alert">{esc(session.pop("signup_error"))}</p><form method="post">')
+        if post:
+            try:
+                if page=="signup":
+                    with connect(database()) as sql:
+                        account = prepare_signup(sql,fields)
+                    challenge = verification.issue(account,token,session.get("pending"))
+                    session.pop("uid",None)
+                    session["pending"] = challenge
+                    return redirect("/verify.html",303)
+                with connect(database()) as sql:
+                    uid = authenticate(sql,fields)
             except (ValueError,KeyError) as exc:
                 return forms(html.replace('<form method="post">',f'<p role="alert">{esc(exc)}</p><form method="post">'))
-            session.clear()
-            session.permanent=True
-            session["uid"]=uid
-            session["csrf"]=secrets.token_hex(32)
-            return redirect("/",303)
+            return signed_in(uid)
         return forms(html)
     uid=session.get("uid")
     if not uid:

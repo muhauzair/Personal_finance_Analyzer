@@ -1,0 +1,48 @@
+<!Doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify email</title>
+    <link rel="stylesheet" href="../Static/css/signup.css">
+</head>
+<body>
+    <div class="container">
+        <div class="left-section">
+            <div class="brand">
+                Personal <span>Finance Analyzer</span>
+            </div>
+            <div class = "intro">
+                <h1>
+                    Start managing your finances with clarity and control.
+                </h1>
+                <p>
+                    Track your expenses, manage your budgets and achieve your savings goals with Personal Finance Analyzer.
+                </p>
+            </div>
+            <div class = "bottom-text">
+                Spend wisely. Save smarter
+            </div>
+        </div>
+        <div class="right-section">
+            <div class="form-container">
+                <h2>Check your email</h2>
+                <p class="subtitle">Enter the six-digit code sent to <strong id="destination"></strong>. It expires in 10 minutes.</p>
+                <p id="notice" role="status" style="color:#854d0e;margin-bottom:12px"></p>
+                <form method="post">
+                    <div class="input-group">
+                        <label for="code">Verification code</label>
+                        <input id="code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" minlength="6" maxlength="6" pattern="[0-9]{6}" required autofocus style="font-size:22px;letter-spacing:8px;text-align:center">
+                    </div>
+                    <button class="signup-btn" type="submit">Verify and create account</button>
+                </form>
+                <form method="post" style="text-align:center;margin:20px 0">
+                    <button name="action" value="resend" style="border:none;color:#047857;background:transparent;cursor:pointer;font-weight:bold">Resend code</button>
+                    <p style="font-size:13px;margin-top:8px">Check spam or request a new code after 60 seconds.</p>
+                </form>
+                <p class="subtitle"><a href="/signup.html">Change email</a> &nbsp; · &nbsp; <a href="/signin.html">Sign in</a></p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
