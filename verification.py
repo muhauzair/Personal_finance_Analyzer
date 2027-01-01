@@ -17,34 +17,101 @@ key = secrets.token_bytes(32)
 log = logging.getLogger("smartspend.signup")
 
 
-def send_email(email, code):
-    sender = os.getenv("BREVO_SENDER_EMAIL", "").strip()
-    api_key = os.getenv("BREVO_API_KEY", "").strip()
-    if not sender or not api_key:
-        log.error("Set BREVO_SENDER_EMAIL and BREVO_API_KEY in Railway.")
-        raise ValueError("Email verification is unavailable. Please try later.")
-    payload = {
-        "sender":{"name":"SmartSpend","email":sender},
-        "to":[{"email":email}],
-        "subject":"Verify your SmartSpend signup",
-        "textContent":f"Your SmartSpend verification code is {code}.\n\n"
-                      "Enter it in the browser where you started signup. It expires in 10 minutes. "
-                      "Never share this code. If you did not request it, ignore this email."
-    }
-    conn = HTTPSConnection("api.brevo.com", timeout=8)
-    failure = "Could not send the code. Please try again in a minute."
+def setting(name):
+    value = os.getenv(name, "").strip()
+    # Railway values copied from a .env file sometimes include literal quotes.
+    if len(value) >= 2 and value[0] in ("'", '"') and value[-1] == value[0]:
+        value = value[1:-1].strip()
+    return value
+
+
+def rejection(response):
+    # Classify locally. Never print provider messages, which can contain addresses or keys.
     try:
-        conn.request("POST","/v3/smtp/email",json.dumps(payload).encode(),
-                     {"api-key":api_key,"Content-Type":"application/json","Accept":"application/json"})
-        response = conn.getresponse()
-        if response.status != 201:
-            log.error("Brevo rejected signup email (HTTP %s). Check sender, key and quota.",response.status)
-            raise ValueError(failure)
-    except (OSError, HTTPException, UnicodeError):
-        log.error("Could not reach Brevo or invalid API key format.")
+        data = json.loads(response.read(8192))
+        if not isinstance(data, dict):
+            data = {}
+    except (ValueError, TypeError, HTTPException, OSError, RecursionError):
+        data = {}
+    status = response.status
+    detail = (str(data.get("code", "")) + " " + str(data.get("message", ""))).lower()
+    if status == 429 or "rate_limit" in detail:
+        return "RATE_LIMIT"
+    if status >= 500:
+        return "PROVIDER"
+    if "ip address" in detail or "unrecognised ip" in detail or "unauthorized_ip" in detail:
+        return "IP_ACCESS"
+    if status == 402 or "credit" in detail or "quota" in detail:
+        return "QUOTA"
+    if "sender" in detail or "sending domain" in detail:
+        return "SENDER"
+    if "suspended" in detail or "not activated" in detail:
+        return "ACCOUNT"
+    if "permission" in detail or "scope" in detail or status == 403:
+        return "ACCESS"
+    if status == 401 or "api key" in detail or "key not found" in detail:
+        return "API_KEY"
+    return "REQUEST"
+
+
+def send_email(email, code):
+    from email_validator import validate_email, EmailNotValidError
+    from ssl import SSLError
+    from socket import gaierror
+
+    sender = setting("BREVO_SENDER_EMAIL")
+    api_key = setting("BREVO_API_KEY")
+    failure = "Could not send the code. Email verification is unavailable. Please contact support."
+    if (not api_key or not api_key.isascii() or not api_key.isprintable()
+            or " " in api_key or "*" in api_key or api_key.startswith("xsmtpsib-")):
+        log.error("OTP CONFIG_KEY - set BREVO_API_KEY to the full Brevo API key.")
+        raise ValueError(failure)
+    try:
+        sender = validate_email(sender, check_deliverability=False, allow_smtputf8=False,
+                                allow_display_name=True).ascii_email
+    except EmailNotValidError:
+        log.error("OTP CONFIG_SENDER - set BREVO_SENDER_EMAIL to the verified sender address.")
         raise ValueError(failure) from None
-    finally:
-        conn.close()
+
+    payload = {
+        "sender": {"name": "SmartSpend", "email": sender},
+        "to": [{"email": email}],
+        "subject": "Verify your SmartSpend signup",
+        "textContent": f"Your SmartSpend verification code is {code}.\n\n"
+                       "Enter it in the browser where you started signup. It expires in 10 minutes. "
+                       "Never share this code. If you did not request it, ignore this email."
+    }
+    temporary = "Could not send the code. Email service temporarily unavailable. Please try again later."
+    # Retry only while connecting, before any email request can have reached Brevo.
+    for attempt in range(2):
+        conn = HTTPSConnection("api.brevo.com", timeout=6)
+        connected = False
+        try:
+            conn.connect()
+            connected = True
+            conn.request("POST", "/v3/smtp/email", json.dumps(payload).encode(),
+                         {"api-key": api_key, "Content-Type": "application/json",
+                          "Accept": "application/json"})
+            response = conn.getresponse()
+            if response.status == 201:
+                log.info("OTP ACCEPTED HTTP 201")
+                return
+            reason = rejection(response)
+            log.error("OTP %s HTTP %s", reason, response.status)
+            if reason in ("RATE_LIMIT", "PROVIDER", "QUOTA"):
+                raise ValueError(temporary)
+            raise ValueError(failure)
+        except SSLError:
+            log.error("OTP TLS - check HTTPS certificate trust and network.")
+            raise ValueError(temporary) from None
+        except (OSError, HTTPException) as exc:
+            if not connected and attempt == 0:
+                continue
+            reason = "DNS" if isinstance(exc, gaierror) else "NETWORK"
+            log.error("OTP %s - %s", reason, type(exc).__name__)
+            raise ValueError(temporary) from None
+        finally:
+            conn.close()
 
 
 def fingerprint(challenge, code):
